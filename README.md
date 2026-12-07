@@ -48,6 +48,19 @@ python main.py
 
 Con `HEADLESS=true` (por defecto en servidor) corre sin ventana.
 
+## Desplegar con Docker Compose (Dokploy)
+
+El repo incluye `Dockerfile` y `docker-compose.yml`. El contenedor arranca
+`scheduler.py`, que ejecuta `main.py` cada `INTERVALO_MINUTOS` (360 por defecto).
+
+1. En Dokploy crea un servicio **Docker Compose** apuntando a este repo
+   (rama `main`, ruta `./docker-compose.yml`).
+2. En **Environment** da de alta las variables de `.env.docker.example`.
+3. La sesión de Facebook se pasa en `SESSION_FB_JSON_B64` (el `session_fb.json`
+   en base64). Se guarda en el volumen `guardias-data` y el agente la refresca
+   en cada pasada.
+4. Deploy. No expone puertos ni necesita dominio: revisa los **Logs**.
+
 ## API de IA (Claude / Anthropic)
 
 El cliente usa la librería `anthropic` con **tool use forzado**, así Claude

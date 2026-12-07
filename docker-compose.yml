@@ -1,0 +1,28 @@
+services:
+  agente:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    # Chromium necesita más memoria compartida que los 64 MB por defecto de Docker.
+    shm_size: "1gb"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - ANTHROPIC_BASE_URL=${ANTHROPIC_BASE_URL:-}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_KEY=${SUPABASE_KEY}
+      - SUPABASE_TABLE=${SUPABASE_TABLE:-candidatos_guardias}
+      - URL_GRUPO=${URL_GRUPO}
+      - MAX_POSTS=${MAX_POSTS:-5}
+      - SCROLL_MAX_INTENTOS=${SCROLL_MAX_INTENTOS:-40}
+      - PROXY_URL=${PROXY_URL:-}
+      - HEADLESS=true
+      - SESSION_FILE=/data/session_fb.json
+      - SESSION_FB_JSON_B64=${SESSION_FB_JSON_B64:-}
+      - INTERVALO_MINUTOS=${INTERVALO_MINUTOS:-360}
+    volumes:
+      - guardias-data:/data
+
+volumes:
+  guardias-data:

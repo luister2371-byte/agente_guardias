@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+*.env
+session_fb.json
+venv/
+env/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+README.md
+docker-compose.yml
