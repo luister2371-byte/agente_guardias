@@ -11,7 +11,11 @@ WORKDIR /app
 COPY requirements.txt .
 # Chromium se instala con la misma versión de Playwright que resolvió pip,
 # así el navegador y la librería nunca quedan desfasados.
-RUN pip install -r requirements.txt \
+# libatomic1: lo necesita el binario de Node que trae el driver de Playwright
+# y no viene en la imagen slim.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && pip install -r requirements.txt \
     && playwright install --with-deps chromium \
     && rm -rf /var/lib/apt/lists/*
 
