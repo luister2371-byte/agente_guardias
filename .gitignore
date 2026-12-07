@@ -1,0 +1,18 @@
+# Entorno virtual
+venv/
+env/
+.venv/
+
+# Secretos / sesión
+.env
+*.env
+session_fb.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Logs
+*.log
